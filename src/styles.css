@@ -1,0 +1,619 @@
+:root {
+  /* NEKO NIPPON · Ghibli-Inspired Minimalist Palette */
+  --bg: #f7f3e8;
+  --surface: #fcfaf4;
+  --surface-low: #f1eadc;
+  --surface-high: #e6ddcb;
+  --ink: #1c1f24;
+  --text: #1c1f24;
+  --text-muted: #555961;
+  --border: #1c1f24;
+  --border-soft: #d6cbb8;
+
+  /* Core Accent Swatches from Design Sheet */
+  --primary: #e64833;              /* Vermilion / Torii Coral Red */
+  --primary-container: #fde3dc;    /* Soft Coral Tint */
+  --on-primary-container: #7a1d11;
+
+  --navy: #18354e;                 /* Deep Japanese Indigo */
+  --blue: #29648a;                 /* Koi Steel Blue */
+  --blue-container: #dceaf4;       /* Soft Ice Blue Badge */
+  --on-blue-container: #18354e;
+
+  --secondary: #29648a;
+  --secondary-container: #f5c6be;  /* Sakura Blush Active */
+  --on-secondary-container: #4a1711;
+
+  --tertiary: #2d6a4f;             /* Matcha Forest */
+  --tertiary-container: #d8f0e2;
+  --on-tertiary-container: #133827;
+
+  --danger: #c93322;
+  --frame-color: #e64833;
+  --shadow: 0 3px 0 rgba(28, 31, 36, 0.92);
+  --shadow-soft: 0 2px 0 rgba(28, 31, 36, 0.12);
+  --radius: 18px;
+}
+
+[data-theme='dark'] {
+  --bg: #151821;
+  --surface: #1e222e;
+  --surface-low: #262b3a;
+  --surface-high: #32384b;
+  --ink: #f3ede0;
+  --text: #f3ede0;
+  --text-muted: #a6aec0;
+  --border: #464e64;
+  --border-soft: #363d52;
+
+  --primary: #f05a46;
+  --primary-container: #4c221d;
+  --on-primary-container: #ffd8d1;
+
+  --navy: #a8cde8;
+  --blue: #7ab3d6;
+  --blue-container: #20374c;
+  --on-blue-container: #d8ecfa;
+
+  --secondary: #f5a69b;
+  --secondary-container: #522926;
+  --on-secondary-container: #ffdad4;
+
+  --tertiary: #8dd1ab;
+  --tertiary-container: #1e4231;
+  --on-tertiary-container: #d3f5e2;
+
+  --danger: #ff8e80;
+  --frame-color: #c73c2a;
+  --shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  background: var(--frame-color);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 12px;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.jp {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+}
+
+/* Framed Washi Poster Shell with subtle Seigaiha Japanese Wave pattern */
+.app-shell {
+  min-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='36' viewBox='0 0 72 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238c7e6a' stroke-opacity='0.11' stroke-width='1.1'%3E%3Ccircle cx='36' cy='36' r='32'/%3E%3Ccircle cx='36' cy='36' r='24'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3Ccircle cx='0' cy='36' r='32'/%3E%3Ccircle cx='0' cy='36' r='24'/%3E%3Ccircle cx='0' cy='36' r='16'/%3E%3Ccircle cx='72' cy='36' r='32'/%3E%3Ccircle cx='72' cy='36' r='24'/%3E%3Ccircle cx='72' cy='36' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  border-radius: 26px;
+  border: 2.5px solid var(--ink);
+  overflow: clip;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-menubar {
+  border-top: 1.5px solid var(--border-soft);
+  background: var(--surface-low);
+}
+
+.section-menubar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.menu-link {
+  border: 1.6px solid transparent;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.menu-link:hover {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-soft);
+}
+
+.menu-link.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* Minimalist Home Showcase */
+.home-showcase {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 20px 8px;
+  flex-wrap: wrap;
+}
+
+.home-poster {
+  width: min(380px, 88vw);
+  height: auto;
+  border-radius: 24px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 10px 0 rgba(28, 31, 36, 0.16);
+  display: block;
+}
+
+.home-title-block {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .home-showcase {
+    gap: 24px;
+    text-align: center;
+  }
+  .home-title-block {
+    align-items: center;
+  }
+  .section-menubar {
+    display: none;
+  }
+  .topbar-actions-desktop {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 18px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface);
+  }
+  .mobile-drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mobile-drawer-grid .menu-link {
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-color: var(--border-soft);
+    background: var(--surface-low);
+  }
+  .mobile-drawer-grid .menu-link.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.nav-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--surface-low);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1.8px solid var(--border);
+}
+
+.nav-tab {
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  transition: all 0.14s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text);
+}
+
+.nav-tab.active {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-color: var(--border);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.main-content {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  flex: 1;
+}
+
+/* Editorial Cards & Surfaces */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-low {
+  background: var(--surface-low);
+  border: 1.6px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.card-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.card-clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Editorial 2-column Hero inspired by Neko Nippon */
+.hero-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hero-left {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-mascot-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 10px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+/* Tactile Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.btn-secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.btn-tertiary {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-low);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  padding: 7px 10px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-low);
+  color: var(--text);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.8px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.chip:hover {
+  background: var(--surface-low);
+}
+
+.chip.active {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+}
+
+.badge-primary {
+  background: var(--blue-container);
+  color: var(--on-blue-container);
+  border-color: var(--blue);
+}
+
+.badge-secondary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+
+.badge-tertiary {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary);
+}
+
+.badge-muted {
+  background: var(--surface-high);
+  color: var(--text-muted);
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 14px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Grids & Helpers */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.kana-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+.romaji-text {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.romaji-hidden {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-high);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-soft);
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* Modal Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(24, 30, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 16px;
+  overflow-y: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 740px;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 12px 0 rgba(28, 31, 36, 0.28);
+}
+
+/* Path Stage Timeline */
+.stage-card {
+  position: relative;
+  border-left: 6px solid var(--primary);
+}
+
+/* Cute Vermilion Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-low);
+  border: 1.6px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 780px) {
+  body { padding: 6px; }
+  .app-shell { border-radius: 18px; }
+  .hero-editorial { grid-template-columns: 1fr; }
+  .topbar-inner { padding: 10px 14px; }
+  .nav-tab { padding: 6px 10px; font-size: 12px; }
+  .kana-grid { gap: 6px; }
+}
